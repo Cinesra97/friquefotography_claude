@@ -43,3 +43,6 @@ yarn-error.log*
 .idea/
 .vscode/*
 !.vscode/extensions.json
+
+# duplicate-audit intermediates (regenerate with scripts/photo-audit)
+.audit-cache/
