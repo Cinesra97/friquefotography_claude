@@ -47,7 +47,7 @@ export default function HomePage() {
   return (
     <>
       {/* Logo + biography */}
-      <FluidSection theme="black" rows={{ desktop: 10, mobile: 17 }} gap={11} height={SECTION_HEIGHT.small}>
+      <FluidSection theme="black" rows={{ desktop: 10, mobile: 17 }} gap={11} height={SECTION_HEIGHT.small} first>
         <FluidBlock desktop="1/11/7/17" mobile="1/2/7/10" align="fill">
           <span className={styles.logo}>
             <Image

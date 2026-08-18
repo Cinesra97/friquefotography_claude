@@ -1,5 +1,7 @@
+/* The live page carries an inline #2E303E, but Squarespace resolves it to the
+   section theme's heading colour — matched here. */
 .heading {
-  color: #2e303e;
+  color: var(--heading);
 }
 
 .body p + p {

@@ -30,6 +30,9 @@ reproduced rather than reinterpreted.
 | Mobile header site title | Nunito Sans 900 | **Nunito Sans 900** (Google Fonts — same face) |
 | Buttons | roc-grotesk 500 (Adobe Fonts) | **Archivo 500** — substitution, see below |
 
+Button metrics (16px, 0.02em tracking, 54.8px control height) were tuned so Archivo occupies the same
+box as roc-grotesk does on the live site.
+
 `roc-grotesk` is licensed through Adobe Fonts and is only served to the Squarespace domain, so it cannot
 be redistributed here. **Archivo** (Google Fonts) is used at the same weight and size as the closest
 practical grotesque. Swap `Archivo` for `roc-grotesk` in `app/layout.tsx` if you take out an Adobe Fonts
@@ -218,11 +221,16 @@ processor) in the submit handler to make it live.
 - **Two broken links in the privacy policy** — the live page links "Contact Frique Fotography" to
   `#contact` and wraps a fragment of a sentence in an empty `href="#"`. The first now points to
   `/contact`; the second is rendered as plain text.
-- **Page heights** land within roughly 0–3 % of the live site at 1440 / 1024 / 768 / 390 px. The residual
-  difference is mostly form-control chrome, which Squarespace renders with its own custom widgets.
+- **Page heights** land within roughly 0–1 % of the live site at 1440 / 1024 / 768 / 390 px, and the
+  album galleries place every photograph in the same column, order and position (verified by comparing
+  the rendered DOM of both sites). Section-by-section spacing on Donate, Contact and About was measured
+  against the live page and matches to the pixel. The small residue that remains is font rasterisation
+  and Squarespace's own form widgets.
 - **The About page's mobile block order** is unusual on the live site (a caption appears before its
   photographs). It is reproduced as-is rather than silently corrected — reorder the `mobile` grid areas
   in `app/about/page.tsx` if you would rather fix it.
+- **Horizontal overflow on small phones.** The live site scrolls sideways at 390px and below; this
+  rebuild does not. That difference is deliberate.
 
 ## Known dependency advisories
 

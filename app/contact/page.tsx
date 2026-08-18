@@ -19,6 +19,7 @@ export default function ContactPage() {
       rows={{ desktop: 13, mobile: 20 }}
       gap={11}
       height={SECTION_HEIGHT.medium}
+      first
     >
       <FluidBlock desktop="1/2/3/10" mobile="1/2/3/10" align="start">
         <h1>CONTACT</h1>

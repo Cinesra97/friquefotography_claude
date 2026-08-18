@@ -21,6 +21,7 @@ export default function DonatePage() {
         rows={{ desktop: 8, mobile: 8 }}
         gap={11}
         height={SECTION_HEIGHT.medium}
+        first
       >
         <FluidBlock desktop="1/9/9/19" mobile="2/2/9/10">
           <div className={styles.headingBlock}>

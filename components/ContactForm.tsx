@@ -10,6 +10,8 @@ interface Props {
   /** The About page's form adds a phone field and a newsletter opt-in. */
   variant?: 'contact' | 'work-together';
   submitLabel?: string;
+  /** The live About form centres its button; Contact left-aligns it. */
+  submitAlign?: 'start' | 'center';
 }
 
 /**
@@ -19,7 +21,7 @@ interface Props {
  * here. This posts to /api/contact, which forwards to whatever provider is set
  * via CONTACT_ENDPOINT. See README.md.
  */
-export default function ContactForm({ variant = 'contact', submitLabel = 'Send' }: Props) {
+export default function ContactForm({ variant = 'contact', submitLabel = 'Send', submitAlign = 'start' }: Props) {
   const id = useId();
   const [status, setStatus] = useState<Status>('idle');
   const [message, setMessage] = useState('');
@@ -131,7 +133,7 @@ export default function ContactForm({ variant = 'contact', submitLabel = 'Send' 
         </div>
       </div>
 
-      <div className={styles.submitRow}>
+      <div className={`${styles.submitRow} ${submitAlign === 'center' ? styles.submitCenter : ''}`}>
         <button type="submit" className={`btn-primary ${styles.submit}`} disabled={status === 'submitting'}>
           {status === 'submitting' ? 'Sending…' : submitLabel}
         </button>

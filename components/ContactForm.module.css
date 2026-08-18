@@ -21,10 +21,10 @@
 .legend {
   font-family: var(--font-body);
   font-size: var(--fs-normal);
-  line-height: 1;
+  line-height: var(--lh-body);
   color: var(--paragraph);
   padding: 0;
-  margin-bottom: 10px;
+  margin-bottom: 4px;
 }
 
 .row {
@@ -37,13 +37,20 @@
   min-width: 0;
 }
 
+/* Standalone field labels sit 37.4px above their control on the live site. */
 .label {
   display: block;
   font-family: var(--font-body);
   font-size: var(--fs-normal);
   line-height: var(--lh-body);
   color: var(--paragraph);
-  padding-bottom: 4px;
+  padding-bottom: 13.6px;
+}
+
+/* Labels inside the "Name" fieldset are rendered one step larger. */
+.group .label {
+  font-size: var(--fs-small);
+  padding-bottom: 6px;
 }
 
 .optional {
@@ -80,7 +87,9 @@
   outline-offset: 1px;
 }
 
+/* The live form tucks this straight under the email field. */
 .checkboxRow {
+  margin-top: -13px;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -94,11 +103,30 @@
   width: 20px;
   height: 20px;
   flex: none;
-  accent-color: var(--field-bg);
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  border: 2px solid var(--field-text);
+  border-radius: 25%;
+  background-color: var(--field-bg);
+  cursor: pointer;
+  position: relative;
+}
+
+.checkbox:checked::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 12%;
+  background-color: var(--field-text);
 }
 
 .submitRow {
   margin-top: 20px;
+}
+
+.submitCenter {
+  text-align: center;
 }
 
 .submit {

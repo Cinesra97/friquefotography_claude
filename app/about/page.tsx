@@ -74,7 +74,7 @@ const CAMERAS = [
 export default function AboutPage() {
   return (
     <>
-      <FluidSection theme="white-bold" rows={{ desktop: 47, mobile: 53 }} gap={11} height={0}>
+      <FluidSection theme="white-bold" rows={{ desktop: 47, mobile: 53 }} gap={11} height={0} first>
         <FluidBlock desktop="4/2/6/10" mobile="2/2/4/10" align="start">
           <h1 className={styles.heading}>ABOUT</h1>
         </FluidBlock>
@@ -140,7 +140,7 @@ export default function AboutPage() {
         </FluidBlock>
 
         <FluidBlock desktop="1/14/2/26" mobile="6/2/30/10" align="start">
-          <ContactForm variant="work-together" submitLabel="SEND" />
+          <ContactForm variant="work-together" submitLabel="SEND" submitAlign="center" />
         </FluidBlock>
       </FluidSection>
     </>

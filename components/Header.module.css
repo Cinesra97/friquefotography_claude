@@ -20,7 +20,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.6vw;
+  /* The live title box carries ~3px of extra leading below the glyphs. */
+  gap: calc(0.6vw + 3px);
   min-width: 0;
 }
 
@@ -80,7 +81,7 @@
   flex: 1;
   font-family: var(--font-mobile-title);
   font-weight: 900;
-  font-size: min(32.2048px, calc(16px + 4.15vw));
+  font-size: var(--fs-mobile-title);
   line-height: 1.1;
   letter-spacing: 0;
   text-transform: uppercase;

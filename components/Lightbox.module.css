@@ -19,7 +19,10 @@
   }
 }
 
+/* The prev/next controls sit over the image area, as on the live site, so the
+   figure must not swallow their clicks. */
 .figure {
+  pointer-events: none;
   position: relative;
   margin: 0;
   width: 100%;
@@ -50,6 +53,7 @@
 
 .close {
   position: absolute;
+  z-index: 3;
   top: 1.5vw;
   right: var(--gutter);
   width: 32px;
@@ -71,6 +75,7 @@
 
 .control {
   position: absolute;
+  z-index: 2;
   top: 0;
   bottom: 0;
   width: 50%;

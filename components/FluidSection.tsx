@@ -27,6 +27,12 @@ interface SectionProps {
   gap: number;
   /** Section height units — see SECTION_HEIGHT. */
   height: number;
+  /**
+   * First section on the page. The live site overlays its absolutely
+   * positioned header on this section, so the header height counts towards the
+   * section's min-height. Here the header sits in normal flow, so subtract it.
+   */
+  first?: boolean;
   /** Full-bleed section background, rendered behind the grid. */
   background?: ReactNode;
   className?: string;
@@ -39,6 +45,7 @@ export function FluidSection({
   rows,
   gap,
   height,
+  first = false,
   background,
   className = '',
   style,
@@ -49,7 +56,7 @@ export function FluidSection({
     ['--rows-desktop' as string]: rows.desktop,
     ['--rows-mobile' as string]: rows.mobile,
     ['--section-height' as string]: height,
-    minHeight: `${height}vh`,
+    minHeight: first ? `max(0px, calc(${height}vh - var(--header-height)))` : `${height}vh`,
     ...style,
   };
 

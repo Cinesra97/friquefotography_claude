@@ -85,6 +85,14 @@
   min-width: 0;
 }
 
+/* Block content spans the full grid area, as Squarespace's blocks do; the
+   content's own text-align does the horizontal positioning. */
+.block > * {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+
 @media (min-width: 768px) {
   .block {
     grid-area: var(--area-desktop);

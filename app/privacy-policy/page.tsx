@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <FluidSection theme="light-bold" rows={{ desktop: 62, mobile: 31 }} gap={11} height={10}>
+    <FluidSection theme="light-bold" rows={{ desktop: 62, mobile: 31 }} gap={11} height={10} first>
       <FluidBlock desktop="3/7/63/21" mobile="2/2/32/10" align="start">
         <div className={`rich-text ${styles.policy}`}>
           <h1>Photography Copyright, Usage &amp; Privacy Policy</h1>

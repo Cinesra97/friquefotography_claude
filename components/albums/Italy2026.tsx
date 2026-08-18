@@ -24,7 +24,7 @@ const DESTINATIONS = [
 /** Purple introduction the live site shows above the Italy 2026 photographs. */
 export function Italy2026Intro() {
   return (
-    <FluidSection theme="light" rows={{ desktop: 21, mobile: 9 }} gap={11} height={SECTION_HEIGHT.small}>
+    <FluidSection theme="light" rows={{ desktop: 21, mobile: 9 }} gap={11} height={SECTION_HEIGHT.small} first>
       <FluidBlock desktop="1/2/3/26" mobile="1/2/5/10">
         <h1 className={styles.title}>Italy 2026</h1>
       </FluidBlock>
