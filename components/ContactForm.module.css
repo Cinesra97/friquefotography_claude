@@ -116,9 +116,13 @@
 .checkbox:checked::after {
   content: '';
   position: absolute;
-  inset: 3px;
-  border-radius: 12%;
-  background-color: var(--field-text);
+  left: 4px;
+  top: 1px;
+  width: 6px;
+  height: 10px;
+  border: solid var(--field-text);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
 }
 
 .submitRow {
@@ -139,11 +143,4 @@
   font-size: var(--fs-normal);
   line-height: var(--lh-body);
   color: var(--paragraph);
-}
-
-@media (max-width: 767px) {
-  .row {
-    flex-direction: column;
-    gap: 20px;
-  }
 }
