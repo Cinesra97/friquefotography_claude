@@ -113,7 +113,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 40px var(--gutter);
+  /* Live band: 3vw above and below at every width, page gutter at the sides. */
+  padding: 3vw var(--gutter);
   background-color: var(--black);
   color: var(--accent);
   --heading: var(--accent);
@@ -126,6 +127,7 @@
   color: var(--heading);
   text-decoration: none;
   max-width: 46%;
+  min-height: 32px;
 }
 
 .pageLink:hover .pageTitle {
@@ -139,8 +141,8 @@
 
 .pageTitle {
   font-family: var(--font-heading);
-  font-size: var(--fs-h1);
-  line-height: var(--lh-h1);
+  font-size: var(--fs-h3);
+  line-height: 1;
   transition: opacity 0.15s ease;
 }
 

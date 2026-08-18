@@ -14,7 +14,7 @@ export default function Footer() {
           <h2 className={styles.title}>{newsletter.heading}</h2>
         </FluidBlock>
 
-        <FluidBlock desktop="4/2/9/26" mobile="4/2/13/10" align="fill">
+        <FluidBlock desktop="4/2/9/26" mobile="4/2/13/10">
           <NewsletterSignup />
         </FluidBlock>
 

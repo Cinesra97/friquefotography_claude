@@ -221,11 +221,14 @@ processor) in the submit handler to make it live.
 - **Two broken links in the privacy policy** — the live page links "Contact Frique Fotography" to
   `#contact` and wraps a fragment of a sentence in an empty `href="#"`. The first now points to
   `/contact`; the second is rendered as plain text.
-- **Page heights** land within roughly 0–1 % of the live site at 1440 / 1024 / 768 / 390 px, and the
-  album galleries place every photograph in the same column, order and position (verified by comparing
-  the rendered DOM of both sites). Section-by-section spacing on Donate, Contact and About was measured
-  against the live page and matches to the pixel. The small residue that remains is font rasterisation
-  and Squarespace's own form widgets.
+- **Page heights** land within 0.4 % of the live site at 1440px, 1.6 % at 1024px, 1.6 % at 390px and
+  4.7 % at 768px, and the album galleries place every photograph in the same column, order and position
+  (verified by comparing the rendered DOM of both sites). Section-by-section spacing on Donate, Contact
+  and About was measured against the live page and matches to the pixel.
+- **The footer is 20–40px shorter than the live one at 1024px and 768px** (it matches exactly at 1440px
+  and 390px). Squarespace's newsletter block carries some extra internal padding that only becomes
+  visible once the section's grid rows shrink at those widths. This is the largest remaining difference
+  and is what drives the 4.7 % figure above.
 - **The About page's mobile block order** is unusual on the live site (a caption appears before its
   photographs). It is reproduced as-is rather than silently corrected — reorder the `mobile` grid areas
   in `app/about/page.tsx` if you would rather fix it.
