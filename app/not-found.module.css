@@ -1,0 +1,24 @@
+.section {
+  min-height: 66vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.inner {
+  padding: 6.6vw var(--gutter);
+  text-align: center;
+}
+
+.heading {
+  color: var(--heading);
+}
+
+.body {
+  margin-top: 1.4em;
+  color: var(--paragraph);
+}
+
+.button {
+  margin-top: 2em;
+}

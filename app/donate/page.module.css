@@ -1,0 +1,25 @@
+.headingBlock {
+  container-type: inline-size;
+  width: 100%;
+  text-align: center;
+  display: block;
+}
+
+/* The live site scales this heading to fill its block. */
+.heading {
+  font-size: min(158.2px, 29.5cqi);
+  line-height: 1.1;
+  text-align: center;
+  margin: 0;
+}
+
+.intro {
+  margin-top: 1.4em;
+  text-align: center;
+}
+
+.formBlock {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}

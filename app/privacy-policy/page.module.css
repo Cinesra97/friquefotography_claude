@@ -1,0 +1,18 @@
+.policy p + p,
+.policy ul + p,
+.policy p + ul {
+  margin-top: 1.9em;
+}
+
+.policy h2 {
+  margin-top: 2.6em;
+  margin-bottom: 0.8em;
+}
+
+.policy h1 + h2 {
+  margin-top: 1.6em;
+}
+
+.policy li {
+  margin-bottom: 0.2em;
+}

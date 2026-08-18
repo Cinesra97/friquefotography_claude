@@ -1,0 +1,48 @@
+.title {
+  width: 100%;
+  text-align: center;
+}
+
+.intro p {
+  color: var(--paragraph);
+}
+
+.intro ul {
+  margin-top: 1.2em;
+  list-style: none;
+  padding-left: 1.2em;
+}
+
+.intro li {
+  position: relative;
+  font-size: var(--fs-small);
+  line-height: var(--lh-body);
+}
+
+.intro li::before {
+  content: '·';
+  position: absolute;
+  left: -1em;
+}
+
+.kicker {
+  font-family: var(--font-body);
+  font-size: var(--fs-normal);
+  line-height: var(--lh-body);
+  color: var(--paragraph);
+  margin: 0;
+}
+
+/* Rendered as an h2 for a correct outline; sized like the live h3. */
+.supportHeading {
+  color: var(--heading);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-heading);
+}
+
+/* Decorative panel the donation form sits on, matching the live shape block. */
+.shape {
+  width: 100%;
+  height: 100%;
+  background-color: var(--light-accent);
+}

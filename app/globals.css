@@ -1,167 +1,429 @@
+/* ==========================================================================
+   Frique Fotography — global styles
+   Design tokens measured from the live Squarespace site (friquefotography.com).
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Site palette
+   -------------------------------------------------------------------------- */
 :root {
-  --abyss: #0a1018;
-  --abyss-2: #0f1a26;
-  --ink: #16222f;
-  --mist: #e8eef2;
-  --mist-dim: #9fb1bf;
-  --foam: #c9b88a;        /* warm sand/foam accent */
-  --foam-bright: #e4d2a3;
-  --line: rgba(201, 184, 138, 0.18);
-  --serif: "Cormorant Garamond", Georgia, serif;
-  --sans: ui-sans-serif, system-ui, "Helvetica Neue", Arial, sans-serif;
+  --white: #ffffff;
+  --black: #121211; /* hsl(60, 2.86%, 6.86%) */
+  --accent: #aedf1a; /* lime — site title, nav, primary buttons */
+  --light-accent: #d291f1; /* lavender — Donate hero */
+  --dark-accent: #dd733f; /* terracotta — Featured Albums / contact sections */
+
+  /* Layout */
+  --site-max-width: 1301px;
+  --gutter: 3vw;
+  /* Kept in sync with the rendered header by components/Header.tsx. */
+  --header-height: 156px;
+
+  /* Type families are injected by next/font in app/layout.tsx */
+  --font-heading: var(--font-agu-display), Georgia, serif;
+  --font-body: var(--font-alata), system-ui, sans-serif;
+  --font-button: var(--font-archivo), system-ui, sans-serif;
+  --font-mobile-title: var(--font-nunito-sans), system-ui, sans-serif;
+
+  /* ---- Fluid type scale ----------------------------------------------------
+     The live site sizes text as `16px + K * 100vw`, capped at a maximum, and
+     freezes the result at the 900px value below the 768px breakpoint.        */
+  --fs-site-title: min(70.4px, calc(16px + 4.08vw));
+  --fs-h1: min(36.8px, calc(16px + 1.56vw));
+  --fs-h2: 16px;
+  --fs-h3: min(28.8px, calc(16px + 0.96vw));
+  --fs-h4: min(30.4px, calc(16px + 1.08vw));
+  --fs-large: min(27.2px, calc(16px + 0.84vw));
+  --fs-small: min(17.6px, calc(16px + 0.12vw));
+  --fs-normal: min(12.8776px, calc(16px - 0.24vw));
+
+  --lh-h1: 1.0428;
+  --lh-heading: 1.1;
+  --lh-body: 1.9;
+
+  /* Section vertical rhythm: padding = heightUnits * 0.1vw */
+  --section-pad-small: 3.3vw;
+  --section-pad-medium: 6.6vw;
+  --section-pad-custom: 1vw;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+@media (max-width: 767px) {
+  :root {
+    --gutter: 6vw;
+    --fs-site-title: 52.72px;
+    --fs-h1: 30.04px;
+    --fs-h3: 24.64px;
+    --fs-h4: 25.72px;
+    --fs-large: 23.56px;
+    --fs-small: 17.08px;
+    --fs-normal: 13.84px;
+    --section-pad-small: 29.7px;
+    --section-pad-medium: 59.4px;
+    --section-pad-custom: 9px;
+  }
+}
 
-html { scroll-behavior: smooth; }
+/* --------------------------------------------------------------------------
+   2. Section themes
+   Each theme sets the colours its descendants read. Mirrors the Squarespace
+   "section theme" system so a section can be dropped anywhere.
+   -------------------------------------------------------------------------- */
+.theme-black,
+.theme-bright-inverse,
+.theme-black-bold,
+.theme-white-bold,
+.theme-light,
+.theme-light-bold,
+.theme-dark,
+.theme-dark-bold {
+  background-color: var(--bg);
+  color: var(--paragraph);
+}
+
+/* Form fields: filled dark on dark/colour sections, outlined on light ones. */
+.theme-bright-inverse,
+.theme-black,
+.theme-black-bold,
+.theme-dark,
+.theme-dark-bold {
+  --field-bg: var(--black);
+  --field-border: var(--black);
+  --field-text: var(--white);
+  --field-placeholder: rgba(255, 255, 255, 0.55);
+}
+
+.theme-white-bold,
+.theme-light,
+.theme-light-bold {
+  --field-bg: transparent;
+  --field-border: var(--black);
+  --field-text: var(--black);
+  --field-placeholder: rgba(18, 18, 17, 0.5);
+}
+
+.theme-bright-inverse {
+  --bg: var(--black);
+  --site-title: var(--accent);
+  --nav-link: var(--accent);
+  --heading: var(--accent);
+  --paragraph: var(--accent);
+  --button-bg: var(--accent);
+  --button-text: var(--black);
+  --line: rgba(174, 223, 26, 0.3);
+}
+
+.theme-black {
+  --bg: var(--black);
+  --site-title: var(--white);
+  --nav-link: var(--white);
+  --heading: var(--white);
+  --paragraph: var(--white);
+  --button-bg: var(--accent);
+  --button-text: var(--black);
+  --line: rgba(255, 255, 255, 0.3);
+}
+
+.theme-black-bold {
+  --bg: var(--black);
+  --site-title: var(--accent);
+  --nav-link: var(--accent);
+  --heading: var(--accent);
+  --paragraph: var(--white);
+  --button-bg: var(--accent);
+  --button-text: var(--black);
+  --line: rgba(255, 255, 255, 0.3);
+}
+
+.theme-white-bold {
+  --bg: var(--white);
+  --site-title: var(--black);
+  --nav-link: var(--black);
+  --heading: var(--black);
+  --paragraph: var(--black);
+  --button-bg: var(--black);
+  --button-text: var(--white);
+  --line: rgba(18, 18, 17, 0.3);
+}
+
+.theme-light,
+.theme-light-bold {
+  --bg: var(--light-accent);
+  --site-title: var(--black);
+  --nav-link: var(--black);
+  --heading: var(--black);
+  --paragraph: var(--black);
+  --button-bg: var(--black);
+  --button-text: var(--white);
+  --line: rgba(18, 18, 17, 0.3);
+}
+
+.theme-dark {
+  --bg: var(--dark-accent);
+  --site-title: var(--white);
+  --nav-link: var(--white);
+  --heading: var(--white);
+  --paragraph: var(--white);
+  --button-bg: var(--accent);
+  --button-text: var(--black);
+  --line: rgba(255, 255, 255, 0.3);
+}
+
+.theme-dark-bold {
+  --bg: var(--dark-accent);
+  --site-title: var(--accent);
+  --nav-link: var(--accent);
+  --heading: var(--accent);
+  --paragraph: var(--white);
+  --button-bg: var(--accent);
+  --button-text: var(--black);
+  --line: rgba(255, 255, 255, 0.3);
+}
+
+/* --------------------------------------------------------------------------
+   3. Reset & base
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+}
 
 body {
-  background: var(--abyss);
-  color: var(--mist);
-  font-family: var(--sans);
+  background-color: var(--black);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: var(--fs-normal);
+  line-height: var(--lh-body);
+  font-weight: 400;
   -webkit-font-smoothing: antialiased;
-  line-height: 1.6;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-a { color: inherit; text-decoration: none; }
+img,
+svg,
+video {
+  max-width: 100%;
+}
 
-/* ---------- Header ---------- */
-.site-header {
-  position: sticky; top: 0; z-index: 50;
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 1.1rem clamp(1.25rem, 5vw, 4rem);
-  background: rgba(10, 16, 24, 0.72);
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--line);
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  color: var(--heading, inherit);
+  margin: 0;
+  letter-spacing: 0;
+  text-transform: none;
 }
-.brand {
-  font-family: var(--serif);
-  font-size: clamp(1.15rem, 2.4vw, 1.5rem);
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  color: var(--mist);
-}
-.nav { display: flex; gap: clamp(1rem, 3vw, 2.4rem); }
-.nav a {
-  font-size: 0.74rem; letter-spacing: 0.22em; text-transform: uppercase;
-  color: var(--mist-dim); transition: color 0.25s ease; padding: 0.2rem 0;
-  position: relative;
-}
-.nav a:hover { color: var(--foam-bright); }
-.nav a::after {
-  content: ""; position: absolute; left: 0; bottom: -3px; height: 1px; width: 0;
-  background: var(--foam); transition: width 0.3s ease;
-}
-.nav a:hover::after { width: 100%; }
 
-/* ---------- Hero ---------- */
-.hero {
-  position: relative; min-height: 86vh;
-  display: flex; align-items: flex-end;
+h1 {
+  font-size: var(--fs-h1);
+  line-height: var(--lh-h1);
+}
+h2 {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-heading);
+}
+h3 {
+  font-size: var(--fs-h3);
+  line-height: var(--lh-heading);
+}
+h4 {
+  font-size: var(--fs-h4);
+  line-height: var(--lh-heading);
+}
+
+p {
+  margin: 0;
+  font-size: var(--fs-normal);
+  line-height: var(--lh-body);
+  color: var(--paragraph, inherit);
+}
+
+/* The live site's rich text offers three paragraph sizes. */
+p.text-small {
+  font-size: var(--fs-small);
+}
+p.text-large {
+  font-size: var(--fs-large);
+}
+
+ul {
+  margin: 0;
+  padding-left: 1.6em;
+  font-size: var(--fs-normal);
+  line-height: var(--lh-body);
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* Keyboard focus is always visible. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
   overflow: hidden;
-}
-.hero img { object-fit: cover; }
-.hero-overlay {
-  position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(10,16,24,0.25) 0%, rgba(10,16,24,0.55) 55%, var(--abyss) 100%);
-}
-.hero-inner {
-  position: relative; z-index: 2;
-  padding: clamp(2rem, 6vw, 5rem); max-width: 760px;
-}
-.eyebrow {
-  font-size: 0.72rem; letter-spacing: 0.32em; text-transform: uppercase;
-  color: var(--foam); margin-bottom: 1.1rem;
-}
-.hero h1 {
-  font-family: var(--serif); font-weight: 500;
-  font-size: clamp(2.2rem, 6vw, 4.4rem); line-height: 1.05;
-  letter-spacing: -0.01em; margin-bottom: 1.2rem;
-}
-.lede { color: var(--mist-dim); font-size: clamp(1rem, 1.6vw, 1.18rem); max-width: 60ch; }
-
-/* ---------- Sections ---------- */
-.section { padding: clamp(3.5rem, 9vw, 7rem) clamp(1.25rem, 5vw, 4rem); }
-.section-head {
-  display: flex; align-items: baseline; justify-content: space-between;
-  gap: 1rem; margin-bottom: 2.5rem; flex-wrap: wrap;
-  border-bottom: 1px solid var(--line); padding-bottom: 1rem;
-}
-.section-head h2 {
-  font-family: var(--serif); font-weight: 500;
-  font-size: clamp(1.6rem, 3.5vw, 2.6rem); letter-spacing: 0.01em;
-}
-.section-head .more {
-  font-size: 0.74rem; letter-spacing: 0.2em; text-transform: uppercase;
-  color: var(--foam); white-space: nowrap;
-}
-.section-head .more:hover { color: var(--foam-bright); }
-
-/* ---------- Album grid ---------- */
-.grid {
-  display: grid; gap: clamp(0.75rem, 2vw, 1.5rem);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-}
-.album {
-  position: relative; aspect-ratio: 4 / 5; overflow: hidden;
-  border: 1px solid var(--line);
-}
-.album img { object-fit: cover; transition: transform 0.7s cubic-bezier(0.2,0.7,0.2,1); }
-.album:hover img { transform: scale(1.05); }
-.album-label {
-  position: absolute; inset: auto 0 0 0; z-index: 2;
-  padding: 1.4rem 1.2rem 1.1rem;
-  background: linear-gradient(180deg, transparent, rgba(10,16,24,0.85));
-}
-.album-label .t {
-  font-family: var(--serif); font-size: 1.4rem; font-weight: 500;
-}
-.album-label .s {
-  font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
-  color: var(--foam); margin-top: 0.25rem;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
-/* ---------- About ---------- */
-.prose { max-width: 70ch; }
-.prose p { margin-bottom: 1.1rem; color: var(--mist-dim); }
-.prose a { color: var(--foam-bright); border-bottom: 1px solid var(--line); }
-.page-title {
-  font-family: var(--serif); font-weight: 500;
-  font-size: clamp(2.2rem, 6vw, 3.6rem); margin-bottom: 2rem;
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 200;
+  padding: 12px 20px;
+  background: var(--accent);
+  color: var(--black);
+  font-family: var(--font-button);
+  font-size: 16px;
+  text-decoration: none;
 }
-.gear { margin-top: 2.5rem; display: grid; gap: 1.4rem; }
-.gear .item { border-left: 2px solid var(--foam); padding-left: 1rem; }
-.gear .cap { font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--foam); }
-.gear .name { font-family: var(--serif); font-size: 1.25rem; }
-
-/* ---------- Contact ---------- */
-.contact-mail {
-  font-family: var(--serif); font-size: clamp(1.5rem, 4vw, 2.6rem);
-  color: var(--foam-bright); border-bottom: 1px solid var(--line);
+.skip-link:focus {
+  left: 0;
 }
 
-/* ---------- Footer ---------- */
-.site-footer {
-  border-top: 1px solid var(--line);
-  padding: clamp(2.5rem, 6vw, 4rem) clamp(1.25rem, 5vw, 4rem);
-  display: flex; flex-direction: column; gap: 1.5rem;
+/* --------------------------------------------------------------------------
+   4. Rich text
+   -------------------------------------------------------------------------- */
+.rich-text > * + * {
+  margin-top: 0;
 }
-.site-footer .fbrand { font-family: var(--serif); font-size: 1.6rem; }
-.signup { display: flex; gap: 0.5rem; flex-wrap: wrap; max-width: 420px; }
-.signup input {
-  flex: 1; min-width: 200px; background: var(--abyss-2); border: 1px solid var(--line);
-  color: var(--mist); padding: 0.7rem 0.9rem; font-size: 0.9rem;
-}
-.signup button {
-  background: var(--foam); color: var(--abyss); border: none;
-  padding: 0.7rem 1.4rem; font-size: 0.74rem; letter-spacing: 0.18em;
-  text-transform: uppercase; cursor: pointer; transition: background 0.25s;
-}
-.signup button:hover { background: var(--foam-bright); }
-.foot-links { display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: 0.76rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mist-dim); }
-.foot-links a:hover { color: var(--foam-bright); }
 
+.rich-text p:empty::after {
+  content: '\00a0';
+}
+
+.rich-text a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+  text-decoration-thickness: 1px;
+  transition: opacity 0.15s ease;
+}
+
+.rich-text a:hover {
+  opacity: 0.65;
+}
+
+.rich-text h2 {
+  margin-top: 1.4em;
+}
+
+.rich-text ul {
+  padding-left: 1.4em;
+}
+
+.rich-text strong {
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   5. Layout primitives
+   -------------------------------------------------------------------------- */
+.page-section {
+  position: relative;
+  width: 100%;
+}
+
+.page-section > .section-inner {
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+.section-height-small > .section-inner {
+  padding-top: var(--section-pad-small);
+  padding-bottom: var(--section-pad-small);
+  min-height: 33vh;
+}
+.section-height-medium > .section-inner {
+  padding-top: var(--section-pad-medium);
+  padding-bottom: var(--section-pad-medium);
+  min-height: 66vh;
+}
+.section-height-custom > .section-inner {
+  padding-top: var(--section-pad-custom);
+  padding-bottom: var(--section-pad-custom);
+  min-height: 10vh;
+}
+
+.content-inset {
+  max-width: var(--site-max-width);
+  margin: 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+   6. Buttons & form controls
+   -------------------------------------------------------------------------- */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22.4px 32px;
+  border-radius: 300px;
+  border: 1px solid var(--button-text, var(--black));
+  background-color: var(--button-bg, var(--accent));
+  color: var(--button-text, var(--black));
+  font-family: var(--font-button);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+}
+
+.btn-primary:hover {
+  opacity: 0.85;
+}
+
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+/* --------------------------------------------------------------------------
+   7. Motion
+   -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; animation: none !important; }
-  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }
