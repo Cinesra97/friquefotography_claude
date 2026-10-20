@@ -1,0 +1,146 @@
+/* Re-creation of the Squarespace "fluid engine" section grid: 8 columns on
+   mobile, 24 on desktop, each flanked by a gutter column. */
+
+.section {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Full-bleed section background image with the theme's 15% overlay. */
+.background {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.background img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+.background::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.15);
+}
+
+/* Vertical rhythm: a tenth of the section-height value, in vw. */
+.wrapper {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: calc(var(--section-height) * 0.1vw) 0;
+}
+
+@media (max-width: 767px) {
+  .wrapper {
+    padding: calc(var(--section-height) * 0.9px) 0;
+  }
+}
+
+.grid {
+  --grid-gutter: calc(6vw - var(--gap));
+  --cell-max-width: calc((var(--site-max-width) - (var(--gap) * 7)) / 8);
+  --row-min: 24px;
+
+  display: grid;
+  position: relative;
+  grid-template-columns:
+    minmax(var(--grid-gutter), 1fr)
+    repeat(8, minmax(0, var(--cell-max-width)))
+    minmax(var(--grid-gutter), 1fr);
+  grid-template-rows: repeat(var(--rows-mobile), minmax(var(--row-min), auto));
+  row-gap: var(--gap);
+  column-gap: var(--gap);
+  overflow-x: clip;
+}
+
+@media (min-width: 768px) {
+  .grid {
+    --grid-gutter: calc(3vw - var(--gap));
+    --cell-max-width: calc((var(--site-max-width) - (var(--gap) * 23)) / 24);
+    --container-width: min(var(--site-max-width), calc(100vw - 6vw));
+    --row-min: calc(var(--container-width) * 0.0215);
+
+    grid-template-columns:
+      minmax(var(--grid-gutter), 1fr)
+      repeat(24, minmax(0, var(--cell-max-width)))
+      minmax(var(--grid-gutter), 1fr);
+    grid-template-rows: repeat(var(--rows-desktop), minmax(var(--row-min), auto));
+  }
+}
+
+.block {
+  grid-area: var(--area-mobile);
+  display: flex;
+  min-width: 0;
+}
+
+/* Block content spans the full grid area, as Squarespace's blocks do; the
+   content's own text-align does the horizontal positioning. */
+.block > * {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (min-width: 768px) {
+  .block {
+    grid-area: var(--area-desktop);
+  }
+}
+
+.alignCenter {
+  align-items: center;
+  justify-content: center;
+}
+
+.alignStart {
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+/* Image blocks fill their whole grid area, as they do on the live site. The
+   content is taken out of flow so it never stretches the grid row. */
+.alignFill {
+  position: relative;
+}
+
+.alignFill > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+}
+
+/* An image block fills its grid area. */
+.imageBlock {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.imageBlock img {
+  width: 100%;
+  height: 100%;
+}
+
+.fitCover img {
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+.fitContain img {
+  object-fit: contain;
+  object-position: 50% 50%;
+}

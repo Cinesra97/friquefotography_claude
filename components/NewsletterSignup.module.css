@@ -1,0 +1,73 @@
+.wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.body {
+  font-family: var(--font-body);
+  font-size: var(--fs-normal);
+  line-height: var(--lh-body);
+  color: var(--paragraph);
+  text-align: center;
+  margin: 0 auto;
+}
+
+.form {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 11px;
+  /* The live form sits a constant 40px below the sign-up sentence. */
+  margin-top: 40px;
+}
+
+.field {
+  flex: 0 1 280px;
+  min-width: 0;
+}
+
+.input {
+  width: 100%;
+  height: 66px;
+  padding: 22.4px 32px;
+  background-color: var(--white);
+  color: #000;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-normal);
+  line-height: var(--lh-body);
+}
+
+.input::placeholder {
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.button {
+  height: 66px;
+  padding: 0 32px;
+  white-space: nowrap;
+}
+
+.status {
+  margin-top: 12px;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: var(--fs-normal);
+  line-height: var(--lh-body);
+  color: var(--paragraph);
+}
+
+@media (max-width: 767px) {
+  .form {
+    flex-direction: column;
+    align-items: center;
+  }
+  .field {
+    flex: 0 0 auto;
+    width: min(280px, 100%);
+  }
+}

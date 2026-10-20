@@ -1,64 +1,125 @@
-import Image from "next/image";
-import Link from "next/link";
+﻿import type { Metadata } from 'next';
+import Image from 'next/image';
+import Link from 'next/link';
 
-const HERO =
-  "https://images.squarespace-cdn.com/content/v1/69e6bf7a46fc6c1a500b3016/d49ed268-a862-4197-9667-76b6aaa82034/1000097181.jpg";
+import { FluidBlock, FluidSection, SECTION_HEIGHT } from '@/components/FluidSection';
+import Marquee from '@/components/Marquee';
+import { getAlbum } from '@/data/albums';
+import { site } from '@/data/site';
 
-const albums = [
+import styles from './page.module.css';
+
+export const metadata: Metadata = {
+  title: site.name,
+  description: site.description,
+  alternates: { canonical: '/' },
+};
+
+/* The three albums the live home page features, with the home-page crops. */
+const FEATURED = [
   {
-    title: "Italy 2026",
-    sub: "Featured Album",
-    img: "https://images.squarespace-cdn.com/content/v1/69e6bf7a46fc6c1a500b3016/55edb818-4294-4665-b52f-b1d8342d5d21/1763348645613-960985441_wm.jpg",
+    slug: 'microscopy',
+    image: '/images/home/featured-microscopy.jpg',
+    width: 3016,
+    height: 4032,
+    title: { desktop: '9/2/11/10', mobile: '8/2/10/10', z: 7 },
+    cover: { desktop: '10/2/23/10', mobile: '14/2/24/10', z: 1 },
   },
   {
-    title: "Catalina Island 2025",
-    sub: "Featured Album",
-    img: HERO,
+    slug: 'catalina-island-2025',
+    image: '/images/home/featured-catalina-island-2025.jpg',
+    width: 4000,
+    height: 3000,
+    title: { desktop: '5/10/7/18', mobile: '12/2/14/10', z: 8 },
+    cover: { desktop: '6/10/24/18', mobile: '24/2/35/10', z: 2 },
   },
   {
-    title: "Microscopy",
-    sub: "Featured Album",
-    img: "https://images.squarespace-cdn.com/content/v1/69e6bf7a46fc6c1a500b3016/2ecf31e8-ccd6-4270-8a4c-7eddfd892996/71hretRJUYL.jpg",
+    slug: 'italy-2026',
+    image: '/images/home/featured-italy-2026.jpg',
+    width: 3370,
+    height: 2250,
+    title: { desktop: '12/18/14/26', mobile: '35/2/37/10', z: 9 },
+    cover: { desktop: '13/18/23/26', mobile: '37/2/45/10', z: 2 },
   },
-];
+] as const;
 
-export default function Home() {
+export default function HomePage() {
   return (
     <>
-      <section className="hero">
-        <Image src={HERO} alt="Frique Fotography" fill priority sizes="100vw" />
-        <div className="hero-overlay" />
-        <div className="hero-inner">
-          <p className="eyebrow">NYC Photographer · Wildlife · Underwater · Macro</p>
-          <h1>A world most people would never see firsthand.</h1>
-          <p className="lede">
-            Eden Buenaventura is a NYC-based photographer. She loves to travel and
-            photograph wildlife, architecture, human nature, and everything along the
-            way. SCUBA certified, she captures the ethereal — from the reef floor to
-            the slide under a microscope.
-          </p>
-        </div>
-      </section>
+      {/* Logo + biography */}
+      <FluidSection theme="black" rows={{ desktop: 10, mobile: 17 }} gap={11} height={SECTION_HEIGHT.small} first>
+        <FluidBlock desktop="1/11/7/17" mobile="1/2/7/10" align="fill">
+          <span className={styles.logo}>
+            <Image
+              src="/images/site/frique-fotography-logo.jpg"
+              alt="Frique Fotography logo"
+              fill
+              sizes="(max-width: 767px) 80vw, 25vw"
+              priority
+            />
+          </span>
+        </FluidBlock>
 
-      <section className="section">
-        <div className="section-head">
-          <h2>Featured Albums</h2>
-          <Link href="/gallery" className="more">
-            View Gallery 〉
-          </Link>
-        </div>
-        <div className="grid">
-          {albums.map((a) => (
-            <Link key={a.title} href="/gallery" className="album">
-              <Image src={a.img} alt={a.title} fill sizes="(max-width: 700px) 100vw, 33vw" />
-              <div className="album-label">
-                <div className="t">{a.title}</div>
-                <div className="s">{a.sub}</div>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
+        <FluidBlock desktop="7/3/11/25" mobile="10/2/15/10" align="start">
+          <p className={styles.bio}>{site.homeBio}</p>
+        </FluidBlock>
+      </FluidSection>
+
+      {/* Featured albums */}
+      <FluidSection theme="dark" rows={{ desktop: 24, mobile: 44 }} gap={15} height={SECTION_HEIGHT.medium}>
+        <FluidBlock desktop="1/1/5/27" mobile="1/1/8/11" align="fill">
+          <Marquee />
+        </FluidBlock>
+
+        {FEATURED.map((item) => {
+          const album = getAlbum(item.slug);
+          if (!album) return null;
+          return (
+            <FluidBlock
+              key={item.slug}
+              desktop={item.title.desktop}
+              mobile={item.title.mobile}
+              align="start"
+              zIndex={item.title.z}
+            >
+              <p className={styles.featuredTitle}>{album.title}</p>
+            </FluidBlock>
+          );
+        })}
+
+        {FEATURED.map((item) => {
+          const album = getAlbum(item.slug);
+          if (!album) return null;
+          return (
+            <FluidBlock
+              key={`${item.slug}-cover`}
+              desktop={item.cover.desktop}
+              mobile={item.cover.mobile}
+              align="fill"
+              zIndex={item.cover.z}
+            >
+              <Link className={styles.cover} href={`/gallery/${album.slug}`} aria-label={`View the ${album.title} album`}>
+                <Image
+                  src={item.image}
+                  alt={`${album.title} — album cover`}
+                  fill
+                  sizes="(max-width: 767px) 88vw, 30vw"
+                />
+              </Link>
+            </FluidBlock>
+          );
+        })}
+
+        <FluidBlock desktop="23/2/25/8" mobile="10/2/12/10" align="start" zIndex={6}>
+          <h1 className={styles.galleryLink}>
+            <Link href="/gallery">GALLERY</Link>
+            <span className={styles.galleryChevron} aria-hidden="true">
+              〉
+            </span>
+          </h1>
+        </FluidBlock>
+      </FluidSection>
     </>
   );
 }
+

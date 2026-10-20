@@ -1,0 +1,64 @@
+/* Album index — two-column grid of 4:3 covers with the title beneath. */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 64px 46px;
+  max-width: var(--site-max-width);
+  margin: 0 auto;
+  padding: 10vw var(--gutter);
+}
+
+@media (max-width: 767px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.imageWrap {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.imageWrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  transition: opacity 0.2s ease;
+}
+
+.card:hover .imageWrap img,
+.card:focus-visible .imageWrap img {
+  opacity: 0.8;
+}
+
+.card {
+  padding-bottom: 15px;
+}
+
+.title {
+  margin-top: 20px;
+  font-family: var(--font-heading);
+  font-size: var(--fs-h4);
+  line-height: var(--lh-heading);
+  color: var(--heading);
+  text-align: left;
+}
+
+.count {
+  display: block;
+  font-family: var(--font-body);
+  font-size: var(--fs-normal);
+  line-height: var(--lh-body);
+}

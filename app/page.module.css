@@ -1,0 +1,71 @@
+/* Home page */
+
+.bio {
+  font-size: var(--fs-small);
+  line-height: var(--lh-body);
+  color: var(--paragraph);
+}
+
+.logo {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 50%;
+}
+
+.featuredTitle {
+  font-family: var(--font-body);
+  font-size: var(--fs-normal);
+  line-height: var(--lh-body);
+  color: var(--paragraph);
+}
+
+.cover {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  transition: opacity 0.2s ease;
+}
+
+.cover:hover img,
+.cover:focus-visible img {
+  opacity: 0.85;
+}
+
+.galleryLink {
+  font-family: var(--font-heading);
+  font-size: var(--fs-h1);
+  line-height: var(--lh-h1);
+  color: var(--heading);
+  white-space: nowrap;
+}
+
+.galleryLink a {
+  text-decoration: underline;
+  text-underline-offset: 0.1em;
+  text-decoration-thickness: 1px;
+}
+
+.galleryLink a:hover {
+  opacity: 0.75;
+}
+
+.galleryChevron {
+  font-weight: 700;
+  margin-left: 0.5em;
+}

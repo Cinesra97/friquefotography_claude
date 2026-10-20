@@ -1,0 +1,145 @@
+/* Header — absolutely positioned over the first section, matching the live site. */
+
+/* In normal flow: the live site absolutely positions the header and pads the
+   first section by exactly its height, which renders identically. */
+.header {
+  position: relative;
+  width: 100%;
+  z-index: 40;
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  align-items: center;
+  padding: 1.5vw var(--gutter);
+}
+
+.branding {
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* The live title box carries ~3px of extra leading below the glyphs. */
+  gap: calc(0.6vw + 3px);
+  min-width: 0;
+}
+
+.title {
+  display: block;
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: var(--fs-site-title);
+  line-height: 1.1;
+  color: var(--site-title);
+  text-align: center;
+  text-decoration: none;
+  text-wrap: balance;
+}
+
+.actions {
+  grid-column: 3;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* -- Cart indicator ------------------------------------------------------
+   The Squarespace theme showed an (always empty) cart icon. There is no
+   store, so this is decorative only — see README. */
+.cart {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--nav-link);
+}
+
+.cartIcon {
+  width: 25px;
+  height: 19px;
+  stroke: currentColor;
+  stroke-width: 1px;
+  fill: none;
+}
+
+.cartCount {
+  font-family: var(--font-body);
+  font-size: var(--fs-normal);
+  line-height: 1;
+}
+
+/* -- Mobile --------------------------------------------------------------- */
+.mobileInner {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6vw;
+}
+
+.mobileTitle {
+  flex: 1;
+  font-family: var(--font-mobile-title);
+  font-weight: 900;
+  font-size: var(--fs-mobile-title);
+  line-height: 1.1;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--site-title);
+  text-align: center;
+  text-decoration: none;
+}
+
+.burger {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 9px;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: var(--nav-link);
+}
+
+.burgerLine {
+  display: block;
+  width: 20.5px;
+  height: 1px;
+  background-color: currentColor;
+  transition:
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.2s ease;
+}
+
+.burgerOpen .burgerLine:first-child {
+  transform: translateY(5px) rotate(45deg);
+}
+
+.burgerOpen .burgerLine:last-child {
+  transform: translateY(-5px) rotate(-45deg);
+}
+
+/* While the overlay is open the header flips to the light theme. */
+.menuOpen {
+  background-color: var(--white);
+}
+
+.menuOpen .mobileTitle,
+.menuOpen .burger,
+.menuOpen .cart {
+  color: var(--black);
+  --site-title: var(--black);
+  --nav-link: var(--black);
+}
+
+@media (max-width: 799px) {
+  .inner {
+    display: none;
+  }
+  .mobileInner {
+    display: flex;
+  }
+}

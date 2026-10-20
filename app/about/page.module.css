@@ -1,0 +1,45 @@
+/* The live page carries an inline #2E303E, but Squarespace resolves it to the
+   section theme's heading colour — matched here. */
+.heading {
+  color: var(--heading);
+}
+
+.body p + p {
+  margin-top: 1.9em;
+}
+
+.caption {
+  font-family: var(--font-body);
+  font-size: var(--fs-normal);
+  line-height: var(--lh-body);
+  color: var(--paragraph);
+}
+
+.photo {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 50%;
+}
+
+/* Rendered as an h2 for correct document outline, sized like the live h1. */
+.workHeading {
+  color: var(--heading);
+  font-size: var(--fs-h1);
+  line-height: var(--lh-h1);
+}
+
+.workBody {
+  margin-top: 1.4em;
+}
+
+.workText {
+  display: flex;
+  flex-direction: column;
+}

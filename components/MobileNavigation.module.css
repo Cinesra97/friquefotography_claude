@@ -1,0 +1,59 @@
+/* Full-screen overlay menu shown below 800px, matching the live site's
+   white panel with centred links. */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: var(--white);
+  padding-top: var(--header-height);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    visibility 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0 6vw;
+  text-align: center;
+}
+
+.item + .item {
+  margin-top: 23.3px;
+}
+
+.link {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: min(33.15px, calc(16px + 4.4vw));
+  line-height: 1;
+  color: var(--black);
+  text-decoration: none;
+}
+
+.link:hover {
+  opacity: 0.7;
+}
+
+.active {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+@media (min-width: 800px) {
+  .overlay {
+    display: none;
+  }
+}
