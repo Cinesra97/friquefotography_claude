@@ -251,6 +251,31 @@ for (const D of derivedCandidates) {
 }
 
 /* ---------- rendered-site duplication ---------- */
+
+/** path (repo-relative) -> every place the site renders it, with 1-based position */
+const appearances = new Map();
+const addAppearance = (src, where) => {
+  const key = src.replace(/^\//, 'public/');
+  if (!appearances.has(key)) appearances.set(key, []);
+  appearances.get(key).push(where);
+};
+for (const a of albums) {
+  a.photos.forEach((src, i) => {
+    addAppearance(src, { kind: 'gallery', album: a.slug, albumTitle: a.title, position: i + 1 });
+  });
+  if (a.cover) addAppearance(a.cover, { kind: 'cover', album: a.slug, albumTitle: a.title, position: null });
+}
+// Non-album render sites (home features, donate background, about, branding).
+for (const [p, wheres] of refs.entries()) {
+  if (!/^public\/images\//.test(p)) continue;
+  if (/^public\/images\/galleries\//.test(p)) continue;
+  const kind = /\/home\//.test(p) ? 'home feature'
+    : /\/donate\//.test(p) ? 'donate background'
+    : /\/about\//.test(p) ? 'about image'
+    : /\/site\//.test(p) ? 'site asset' : 'other';
+  addAppearance('/' + p.replace(/^public\//, ''), { kind, album: null, albumTitle: null, position: null, from: wheres[0] });
+}
+
 const rendered = [];
 for (const a of albums) {
   const counts = new Map();
@@ -282,8 +307,91 @@ for (const a of albums) {
   });
 }
 
+/* ---------- findings: a group plus where the site actually shows it -------
+   The pixel-hash "uniquePhotos" count above only catches byte/pixel-identical
+   repeats. A resized or cropped second copy of the same photograph is just as
+   visible to a visitor but has a different pixel hash, so in-album repeats are
+   resolved here from the duplicate groups themselves, across every class.   */
+
+const ROLE = (p) => {
+  if (/\/galleries\/[^/]+\/cover\./.test(p)) return 'album cover';
+  if (/\/home\//.test(p)) return 'home feature';
+  if (/\/donate\//.test(p)) return 'donate background';
+  if (/\/about\//.test(p)) return 'about image';
+  if (/\/site\//.test(p)) return 'site asset';
+  if (/\/galleries\//.test(p)) return 'gallery photograph';
+  return 'other';
+};
+
+const findings = groups.map((g) => {
+  const members = g.members.map((p) => {
+    const r = byPath.get(p) || {};
+    const app = appearances.get(p) || [];
+    return {
+      path: p,
+      file: p.split('/').pop(),
+      album: r.album || null,
+      role: ROLE(p),
+      width: r.pixelW ?? r.width ?? null,
+      height: r.pixelH ?? r.height ?? null,
+      bytes: r.bytes ?? null,
+      sha256: r.sha256 || null,
+      pixelSha256: r.pixelSha256 || null,
+      appearances: app,
+      galleryPositions: app.filter((x) => x.kind === 'gallery')
+        .map((x) => ({ album: x.album, albumTitle: x.albumTitle, position: x.position })),
+    };
+  });
+
+  // Which albums does this group occupy as *gallery* photographs, and how often?
+  const perAlbum = new Map();
+  for (const m of members) {
+    for (const gp of m.galleryPositions) {
+      if (!perAlbum.has(gp.album)) perAlbum.set(gp.album, []);
+      perAlbum.get(gp.album).push({ position: gp.position, file: m.file, path: m.path });
+    }
+  }
+  const inAlbum = [...perAlbum.entries()]
+    .filter(([, v]) => v.length > 1)
+    .map(([album, v]) => ({
+      album,
+      albumTitle: albums.find((a) => a.slug === album)?.title || album,
+      positions: v.sort((x, y) => x.position - y.position),
+    }));
+
+  const roles = members.map((m) => m.role);
+  const hasCover = roles.includes('album cover');
+  const hasFeature = roles.some((r) => ['home feature', 'donate background', 'about image'].includes(r));
+  const galleryAlbums = [...perAlbum.keys()];
+
+  let scope;
+  if (g.type === 'F' || g.type === 'E') scope = 'not-a-duplicate';
+  else if (inAlbum.length) scope = 'in-album repeat';
+  else if (hasCover || hasFeature) scope = 'cover-or-feature reuse';
+  else if (galleryAlbums.length > 1) scope = 'cross-album reuse';
+  else scope = 'other';
+
+  const bytes = members.map((m) => m.bytes || 0);
+  const redundantBytes = bytes.reduce((a, b) => a + b, 0) - Math.max(...bytes);
+
+  return {
+    id: g.id, type: g.type, confidence: g.confidence,
+    phashDist: g.score ?? null, dhashDist: g.dhashDist ?? null, ahashDist: g.ahashDist ?? null,
+    note: g.note, crop: g.crop || null,
+    scope, inAlbum, galleryAlbums, hasCover, hasFeature,
+    redundantBytes, members,
+  };
+});
+
 /* ---------- unused files ---------- */
 const unused = recs.filter((r) => !refs.has(r.path)).map((r) => r.path);
+
+const countsByClass = {};
+for (const k of ['A', 'B', 'C', 'D', 'E', 'F']) countsByClass[k] = groups.filter((g) => g.type === k).length;
+
+const totalRendered = rendered.reduce((a, r) => a + r.total, 0);
+const scopeCounts = {};
+for (const f of findings) scopeCounts[f.scope] = (scopeCounts[f.scope] || 0) + 1;
 
 fs.writeFileSync(path.join(OUT, 'analysis.json'), JSON.stringify({
   counts: {
@@ -291,13 +399,27 @@ fs.writeFileSync(path.join(OUT, 'analysis.json'), JSON.stringify({
     photography: photography.length,
     branding: branding.length,
     nonPhoto: nonPhoto.length,
+    // per-class group counts — consumed by stage 5 as counts.A … counts.F
+    ...countsByClass,
   },
-  groups, rendered, albums, unused,
+  countsByClass,
+  totals: {
+    renderedPhotographs: totalRendered,
+    albums: albums.length,
+    groups: groups.length,
+    unused: unused.length,
+  },
+  scopeCounts,
+  groups, findings, rendered, albums, unused,
   refs: Object.fromEntries([...refs.entries()].map(([k, v]) => [k, v.length])),
 }, null, 1));
 
-const byType = {};
-for (const g of groups) byType[g.type] = (byType[g.type] || 0) + 1;
-console.log('groups by class:', byType);
+console.log('groups by class:', countsByClass);
+console.log('findings by scope:', scopeCounts);
+console.log('rendered photographs:', totalRendered, 'across', albums.length, 'albums');
 console.log('unused files:', unused.length, unused.slice(0, 10));
-console.log('albums analysed:', rendered.length);
+for (const f of findings.filter((x) => x.scope === 'in-album repeat')) {
+  for (const ia of f.inAlbum) {
+    console.log(`  IN-ALBUM ${f.id} [${f.type}] ${ia.album}: positions ${ia.positions.map((p) => p.position).join(' & ')}`);
+  }
+}
